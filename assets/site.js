@@ -32,3 +32,24 @@ const obs = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-40% 0px -55% 0px' });
 links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) obs.observe(s); });
+
+// Open the right term panel when a module's "Readings" link (or a #r-wN hash) is used
+(function () {
+  function openFor(hash) {
+    if (!/^#r-w\d+$/.test(hash)) return;
+    var el = document.querySelector(hash);
+    if (!el) return;
+    var d = el.closest('details');
+    if (d) d.open = true;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#r-w"]');
+    if (!a) return;
+    e.preventDefault();
+    history.pushState(null, '', a.getAttribute('href'));
+    openFor(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', function () { openFor(location.hash); });
+  if (location.hash) openFor(location.hash);
+})();
