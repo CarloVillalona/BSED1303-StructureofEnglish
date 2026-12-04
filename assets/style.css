@@ -169,3 +169,54 @@ footer .muted{color:#c9adb3}
 }
 @media (max-width:520px){.phases{grid-template-columns:1fr} body{font-size:16px}}
 @media print{.topbar,.filters,.hero{display:none} .module details{display:block} section{padding:16px 0}}
+
+/* ===== Seasonal artistry (Christmas → New Year → Lunar New Year), injected by assets/season.js ===== */
+.sg-ribbon{background:var(--maroon-d);color:#fff;display:flex;align-items:stretch;overflow:hidden;border-top:1px solid rgba(212,167,44,.45);border-bottom:1px solid rgba(212,167,44,.45)}
+.sg-label{flex:none;background:var(--gold);color:var(--maroon-d);font:700 .72rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;display:flex;align-items:center;max-width:260px}
+.sg-track{flex:1;display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.sg-run{flex:none;display:flex;align-items:center;gap:18px;padding:9px 18px 9px 0;white-space:nowrap;animation:sg-scroll 60s linear infinite}
+.sg-ribbon:hover .sg-run{animation-play-state:paused}
+@keyframes sg-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.sg-item b{font-family:var(--serif);font-weight:700;font-size:1rem}
+.sg-item i{font-style:normal;font-size:.75rem;color:#e9cf8a;margin-left:6px;text-transform:uppercase;letter-spacing:.06em}
+.sg-item code{font:400 .85rem "Doulos SIL","Charis SIL","Times New Roman",serif;color:#f3e3b3;margin-left:8px}
+.sg-dot{color:var(--gold)}
+.intro.has-art{position:relative;padding-right:min(300px,34%)}
+.sg-art{position:absolute;right:max(16px,calc((100% - 1120px)/2));top:22px;width:260px;margin:0;text-align:center;z-index:1}
+.sg-art svg{width:100%;height:auto;display:block}
+.sg-art figcaption{font-size:.8rem;color:var(--muted);line-height:1.35;margin-top:4px}
+.sg-art figcaption b{font-family:var(--serif);color:var(--maroon)}
+.st-branches line{stroke:#2f6b3a;stroke-width:5;stroke-linecap:round}
+.st-node circle{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.st-node text,.st-s{font:700 11px var(--sans);fill:#fff;text-anchor:middle}
+.st-node.b3 text{fill:var(--maroon-d)}
+.st-s{font-size:13px;fill:var(--maroon-d)}
+.st-word{font:italic 600 13px var(--serif);fill:var(--maroon-d);text-anchor:middle}
+.st-star{fill:var(--gold);stroke:#fff;stroke-width:1.5;transform-origin:130px 30px;animation:sg-glow 3s ease-in-out infinite}
+.st-trunk{fill:#7a4b2a}
+.st-node{animation:sg-twinkle 3.2s ease-in-out infinite}
+.st-node.b2{animation-delay:1.1s}.st-node.b3{animation-delay:2.1s}
+@keyframes sg-twinkle{0%,100%{opacity:1}50%{opacity:.8}}
+@keyframes sg-glow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(212,167,44,.6))}50%{transform:scale(1.08);filter:drop-shadow(0 0 9px rgba(212,167,44,.95))}}
+.pb-branch{fill:none;stroke:#5a3a2a;stroke-width:5;stroke-linecap:round}
+.pb-flower circle{fill:#f6c6cf}.pb-flower .pb-core{fill:var(--gold)}
+.pb-env{transform-box:fill-box;transform-origin:50% 0;animation:sg-sway 4.5s ease-in-out infinite}
+.pb-env line{stroke:var(--gold-d);stroke-width:1.5}
+.pb-env rect{fill:#c8102e;stroke:var(--gold);stroke-width:2}
+.pb-env path{fill:none;stroke:var(--gold);stroke-width:1.5}
+.pb-ch{font:700 22px "Noto Serif SC","Songti SC",serif;fill:var(--gold);text-anchor:middle}
+.pb-rom{font:italic 600 12px var(--serif);fill:var(--maroon-d);text-anchor:middle}
+@keyframes sg-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.sg-fall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sg-fall span{position:absolute;top:-24px;color:var(--gold);opacity:.55;animation:sg-fall linear infinite}
+.season-lunar .sg-fall span{color:#e58a9b}
+@keyframes sg-fall{to{transform:translateY(560px) rotate(200deg);opacity:0}}
+.intro.has-art>*:not(.sg-fall):not(.sg-art){position:relative;z-index:1}
+.season .mnum{position:relative}
+.season-christmas .mnum::after,.season-newyear .mnum::after{content:"";position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7 0 22%,transparent 23%),#2f6b3a;box-shadow:-9px 2px 0 -2px #c8102e}
+.season-lunar .mnum::after{content:"福";position:absolute;top:-9px;right:-9px;width:22px;height:22px;transform:rotate(45deg);background:#c8102e;border:1.5px solid var(--gold);display:grid;place-items:center;font:700 11px "Noto Serif SC",serif;color:var(--gold)}
+.season-lunar .sg-ribbon{background:#8f0e22}
+.season-lunar .sg-label{background:#c8102e;color:#fff}
+@media (max-width:900px){.intro.has-art{padding-right:24px}.sg-art{position:static;width:150px;margin:0 auto 10px;float:none}.sg-label{display:none}}
+@media (prefers-reduced-motion:reduce){.sg-run{animation:none;flex-wrap:wrap;white-space:normal}.sg-run[aria-hidden]{display:none}.st-star,.st-node,.pb-env{animation:none}}
+@media print{.sg-ribbon,.sg-art,.sg-fall{display:none}.season .mnum::after{display:none}}
