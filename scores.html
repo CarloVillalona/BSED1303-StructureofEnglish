@@ -146,13 +146,7 @@ var API = 'https://script.google.com/macros/s/AKfycbyjNQbT1jtYxMQMKSNkp-BgELPC_J
     if(d.message) h+='<div class="msg">'+esc(d.message)+'</div>';
 
     h+='<div class="big">';
-    if(cur){
-      h+='<div class="card"><div class="lbl">'+esc(cur.name)+' term grade</div>'+
-         '<div class="num">'+pct(cur.grade)+(cur.equivalent?'<small>'+esc(cur.equivalent)+'</small>':'')+'</div>'+statusPill(cur)+
-         '<p>'+(cur.status==='complete'?'Class standing (70%) and the '+esc(cur.name)+' exam (30%) are both recorded.'
-            :cur.status==='running'?'Based on your class standing so far. The '+esc(cur.name)+' exam is not recorded yet, so this assumes you score at the same level on it.'
-            :'Nothing has been graded yet for this term.')+'</p></div>';
-    }
+    h+='<div class="card" id="tcard"></div>';
     var s=d.semester;
     if(s){
       var low=!s.passed;
@@ -183,7 +177,18 @@ var API = 'https://script.google.com/macros/s/AKfycbyjNQbT1jtYxMQMKSNkp-BgELPC_J
     term(cur);
   }
 
+  function termCard(t){
+    var box=document.getElementById('tcard'); if(!box) return;
+    if(!t){box.innerHTML='';return}
+    box.innerHTML='<div class="lbl">'+esc(t.name)+' term grade</div>'+
+       '<div class="num">'+pct(t.grade)+(t.equivalent?'<small>'+esc(t.equivalent)+'</small>':'')+'</div>'+statusPill(t)+
+       '<p>'+(t.status==='complete'?'Class standing (70%) and the '+esc(t.name)+' exam (30%) are both recorded.'
+          :t.status==='running'?'Based on your class standing so far. The '+esc(t.name)+' exam is not recorded yet, so this assumes you score at the same level on it.'
+          :'Nothing has been graded yet for this term.')+'</p>';
+  }
+
   function term(t){
+    termCard(t);
     var box=document.getElementById('term'); if(!t){box.innerHTML='';return}
     var h='<div class="card"><div class="comps">';
     t.components.forEach(function(c){
