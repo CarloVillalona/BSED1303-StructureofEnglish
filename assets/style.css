@@ -81,8 +81,10 @@ nav a:hover,nav a.active{background:rgba(255,255,255,.12);color:#fff}
 .outputs li::before{content:"✦ ";color:var(--gold)}
 
 .band{background:linear-gradient(180deg,var(--maroon-l),#fff)}
-.prof{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:start}
-.prof img{width:220px;height:220px;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 3px var(--gold),0 10px 30px rgba(85,16,28,.2);background:var(--maroon-l)}
+.prof{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
+.portrait{position:relative;margin:0 14px 14px 0}
+.portrait::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:3px solid var(--gold);border-radius:var(--r)}
+.portrait img{position:relative;display:block;width:100%;height:auto;border-radius:var(--r);background:var(--maroon-l)}
 .prof h2{margin:.15em 0 .1em}
 .role{font-weight:600;color:var(--muted);margin-top:0}
 .prof ul{padding-left:1.1em;margin:0}
@@ -181,6 +183,7 @@ footer .muted{color:#c9adb3}
 @media (max-width:900px){
   .rintro{grid-template-columns:1fr}
   .two,.three,.mgrid,.prof{grid-template-columns:1fr}
+  .prof .portrait{max-width:280px}
   .phases{grid-template-columns:1fr 1fr}
   .terms{grid-template-columns:1fr}
   .menu{display:block}
