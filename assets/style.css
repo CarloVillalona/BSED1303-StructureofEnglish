@@ -243,3 +243,21 @@ footer .muted{color:#c9adb3}
 @media (max-width:900px){.intro.has-art{padding-right:24px}.sg-art{position:static;width:150px;margin:0 auto 10px;float:none}.sg-label{display:none}}
 @media (prefers-reduced-motion:reduce){.sg-run{animation:none;flex-wrap:wrap;white-space:normal}.sg-run[aria-hidden]{display:none}.st-star,.st-node,.pb-env{animation:none}}
 @media print{.sg-ribbon,.sg-art,.sg-fall{display:none}.season .mnum::after{display:none}}
+/* task rubrics */
+.module details.task{border-top:1px dashed var(--line);padding-top:12px}
+.module details.task summary{color:var(--maroon-d)}
+.indiv{font-size:.9rem;color:var(--muted);margin:10px 0 6px}
+.steps2{padding-left:1.3em;margin:0 0 14px}
+.steps2 li{margin:4px 0}
+details.task h4{margin:12px 0 8px}
+.rubric th,.rubric td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.92rem}
+.rubric thead th{background:var(--maroon-d);color:#fff;font-weight:700;white-space:nowrap}
+.rubric thead th span{font-weight:400;font-size:.8rem;opacity:.85}
+.rubric tbody th{font-weight:700;color:var(--maroon-d);min-width:150px}
+.rubric .pts{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+.rubric td.b{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rubric tfoot th,.rubric tfoot td{background:var(--maroon-l)}
+.modules>.module,.module details.task{min-width:0}
+.rubric{min-width:620px}
+.swipe{display:none;font-size:.82rem;color:var(--muted);margin:0 0 6px}
+@media (max-width:700px){.swipe{display:block}}
