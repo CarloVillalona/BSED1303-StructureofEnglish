@@ -259,5 +259,7 @@ details.task h4{margin:12px 0 8px}
 .rubric tfoot th,.rubric tfoot td{background:var(--maroon-l)}
 .modules>.module,.module details.task{min-width:0}
 .rubric{min-width:620px}
+.due{margin:10px 0 0;color:var(--maroon-d)}
+.duel{display:block;margin-top:6px;color:var(--maroon-d)}
 .swipe{display:none;font-size:.82rem;color:var(--muted);margin:0 0 6px}
 @media (max-width:700px){.swipe{display:block}}
